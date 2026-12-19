@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sorry to see you go — TableSnap</title>
+  <link rel="icon" type="image/png" href="icon.png" />
+  <style>
+    :root {
+      --bg: #020617; --card: #0f172a; --border: rgba(148, 163, 184, 0.2);
+      --text: #f8fafc; --muted: #94a3b8; --accent: #10b981;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: radial-gradient(circle at 20% 0%, #064e3b 0%, var(--bg) 55%);
+      color: var(--text); line-height: 1.6; min-height: 100vh;
+      display: flex; align-items: center; justify-content: center; padding: 24px;
+    }
+    .box {
+      max-width: 560px; width: 100%; background: rgba(15, 23, 42, 0.9);
+      border: 1px solid var(--border); border-radius: 18px; padding: 32px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+    }
+    .brand { display: flex; align-items: center; gap: 10px; margin-bottom: 20px; text-decoration: none; color: #fff; font-weight: 800; }
+    .brand img { width: 28px; height: 28px; border-radius: 7px; }
+    h1 { font-size: 24px; font-weight: 800; letter-spacing: -0.02em; margin-bottom: 8px; }
+    p.sub { font-size: 14px; color: var(--muted); margin-bottom: 20px; }
+    .reasons { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+    .chip {
+      background: rgba(255, 255, 255, 0.06); color: #e2e8f0; border: 1px solid var(--border);
+      border-radius: 999px; padding: 7px 13px; font-size: 13px; cursor: pointer; font-weight: 600;
+    }
+    .chip.active { background: rgba(16, 185, 129, 0.22); border-color: #34d399; color: #fff; }
+    textarea {
+      width: 100%; min-height: 96px; background: #020617; color: #f8fafc;
+      border: 1px solid var(--border); border-radius: 10px; padding: 12px;
+      font-family: inherit; font-size: 14px; margin-bottom: 16px; resize: vertical;
+    }
+    .actions { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      padding: 11px 18px; border-radius: 10px; font-weight: 700; font-size: 14px;
+      text-decoration: none; border: none; cursor: pointer;
+    }
+    .btn-primary { background: var(--accent); color: #022c22; }
+    .btn-primary:hover { background: #34d399; }
+    .btn-ghost { background: rgba(255, 255, 255, 0.06); color: #cbd5e1; border: 1px solid var(--border); }
+    .note { font-size: 12px; color: var(--muted); margin-top: 14px; }
+  </style>
+</head>
+<body>
+  <main class="box">
+    <a class="brand" href="./">
+      <img src="icon.png" alt="TableSnap icon" />
+      <span>TableSnap</span>
+    </a>
+    <h1>Sorry to see you go — what broke or was missing?</h1>
+    <p class="sub">One quick sentence helps me fix tricky tables and make TableSnap better. No tracking or account required — clicking Send opens your email app to message me directly.</p>
+
+    <div class="reasons" id="reasons">
+      <button type="button" class="chip" data-reason="Didn't detect a table on my site">Didn't detect my table</button>
+      <button type="button" class="chip" data-reason="Needed .xlsx/CSV or >80 rows for free">Needed a Pro feature</button>
+      <button type="button" class="chip" data-reason="Only needed it once">Only needed it once</button>
+      <button type="button" class="chip" data-reason="Found another tool">Found another tool</button>
+      <button type="button" class="chip" data-reason="Something else">Other</button>
+    </div>
+
+    <textarea id="details" placeholder="Optional: which website or table layout didn't export cleanly?"></textarea>
+
+    <div class="actions">
+      <button type="button" id="sendBtn" class="btn btn-primary">Send Feedback via Email</button>
+      <a class="btn btn-ghost" href="https://chromewebstore.google.com/detail/bbooihmahclpkenooembijnilhjdmmcp" target="_blank" rel="noopener">Reinstall TableSnap</a>
+    </div>
+    <p class="note">Direct email: tablesnap.help@outlook.com · 100% local, zero trackers on this page.</p>
+  </main>
+  <script>
+    let selected = "";
+    document.querySelectorAll(".chip").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".chip").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        selected = btn.dataset.reason || "";
+      });
+    });
+    document.getElementById("sendBtn").addEventListener("click", () => {
+      const notes = document.getElementById("details").value.trim();
+      const body = [
+        selected ? "Reason: " + selected : "",
+        notes ? "Details: " + notes : ""
+      ].filter(Boolean).join("\n\n") || "Feedback about TableSnap:";
+      const url = "mailto:tablesnap.help@outlook.com?subject=" +
+        encodeURIComponent("TableSnap Uninstall Feedback") +
+        "&body=" + encodeURIComponent(body);
+      window.location.href = url;
+    });
+  </script>
+</body>
+</html>

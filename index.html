@@ -9,6 +9,54 @@
   <meta property="og:description" content="1-click Chrome extension to turn any HTML or CSS Grid table into clean Excel (.xlsx), CSV, or Sheets data. 100% local, zero subscription." />
   <meta property="og:image" content="og-banner.png" />
   <link rel="icon" type="image/png" href="icon.png" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "How do I export an HTML table with rowspan and colspan merged cells to Excel (.xlsx) without shifted columns?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "TableSnap expands rowspan and colspan attributes automatically before copying or exporting, keeping every column aligned in Google Sheets, CSV, Markdown, JSON, and native OpenXML .xlsx downloads."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How do I export a modern div, React, or CSS Grid table to Excel or Google Sheets?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Standard copy-paste breaks on non-table HTML layouts. TableSnap's Pro Lifetime tier automatically detects ARIA and div/CSS Grid tables on modern web apps and includes a Visual Picker so you can point and click any repeating list or grid."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Why do accented characters break in Excel CSV files, and how does TableSnap fix it?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Excel often misreads UTF-8 CSV files without a Byte Order Mark (BOM), mangling accents like São Paulo or München. TableSnap writes UTF-8 BOM CSV files and native pure-JS OpenXML .xlsx workbooks locally so international text opens cleanly."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can I combine paginated web tables across multiple pages into one spreadsheet?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. Use Multi-page Append (Pro Lifetime) to collect tables as you click through pagination and export all pages merged and deduplicated into a single .xlsx or CSV file."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does TableSnap upload webpage data to a server, or require a monthly subscription?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. TableSnap runs 100% locally in Chrome with minimal activeTab permissions and zero login. 1-click Copy for Google Sheets and Excel (up to 80 rows) is free forever, and Pro Lifetime is an optional $9.99 one-time payment with no subscription."
+        }
+      }
+    ]
+  }
+  </script>
   <style>
     :root {
       --bg: #020617;
@@ -81,6 +129,12 @@
     .price { font-size: 36px; font-weight: 850; margin: 8px 0 14px; color: #34d399; }
     .price small { font-size: 14px; color: var(--muted); font-weight: 500; }
     ul { list-style: none; display: flex; flex-direction: column; gap: 8px; margin-bottom: 20px; font-size: 14px; color: #cbd5e1; }
+    .faq { margin-bottom: 56px; }
+    .faq h2 { font-size: 26px; font-weight: 800; letter-spacing: -0.02em; margin-bottom: 18px; text-align: center; }
+    .faq-list { display: flex; flex-direction: column; gap: 12px; }
+    .faq-item { background: rgba(15, 23, 42, 0.78); border: 1px solid var(--border); border-radius: 14px; padding: 18px 22px; }
+    .faq-item h3 { font-size: 15px; color: #fff; margin-bottom: 6px; }
+    .faq-item p { font-size: 14px; color: var(--muted); }
     footer {
       border-top: 1px solid var(--border); padding-top: 24px;
       display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px;
@@ -99,6 +153,7 @@
       </a>
       <nav>
         <a href="#pricing">Pricing</a>
+        <a href="#faq">FAQ</a>
         <a href="privacy.html">Privacy Policy</a>
         <a href="mailto:tablesnap.help@outlook.com">Support</a>
       </nav>
@@ -166,6 +221,32 @@
         <a class="btn btn-primary" style="width:100%;" href="https://dfazevedo.gumroad.com/l/nlwhho" target="_blank" rel="noopener">
           Buy Pro Lifetime on Gumroad
         </a>
+      </div>
+    </section>
+
+    <section id="faq" class="faq">
+      <h2>Frequently Asked Questions</h2>
+      <div class="faq-list">
+        <article class="faq-item">
+          <h3>How do I export an HTML table with rowspan and colspan merged cells to Excel (.xlsx) without shifted columns?</h3>
+          <p>TableSnap expands <code>rowspan</code> and <code>colspan</code> cells automatically in memory before copying or downloading, so every column stays aligned in Excel, Google Sheets, CSV, Markdown, and JSON.</p>
+        </article>
+        <article class="faq-item">
+          <h3>How do I turn a modern div, React, or CSS Grid table into an Excel (.xlsx) spreadsheet?</h3>
+          <p>Unlike basic table copiers that only read <code>&lt;table&gt;</code> tags, TableSnap's Pro Lifetime tier detects ARIA roles and CSS Grid/div-based tables automatically — and includes a Visual Picker to capture repeating lists on any site.</p>
+        </article>
+        <article class="faq-item">
+          <h3>Why do accented characters (São Paulo, München, café) break in Excel CSV files?</h3>
+          <p>Excel defaults to legacy encoding when opening UTF-8 CSV files without a Byte Order Mark. TableSnap writes UTF-8 BOM CSV files and native pure-JS OpenXML <code>.xlsx</code> spreadsheets locally so international characters open cleanly every time.</p>
+        </article>
+        <article class="faq-item">
+          <h3>Can I merge paginated web tables across multiple pages into one Excel file?</h3>
+          <p>Yes. Click <strong>+ Multi-page Append</strong> as you move through pages and export the combined, deduplicated dataset as one clean <code>.xlsx</code> or CSV file.</p>
+        </article>
+        <article class="faq-item">
+          <h3>Does TableSnap upload my webpage data to a server, or require a subscription?</h3>
+          <p>No. TableSnap is ~44 KB of pure Vanilla JS running 100% locally in Chrome with minimal <code>activeTab</code> permissions and zero login. 1-click Copy for Sheets/Excel (up to 80 rows) is free forever, and Pro Lifetime is an optional $9.99 one-time payment.</p>
+        </article>
       </div>
     </section>
 
