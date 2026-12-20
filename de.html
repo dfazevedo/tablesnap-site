@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TableSnap — Webtabellen in Excel (.xlsx), CSV &amp; Markdown exportieren</title>
+  <meta name="description" content="Exportiere jede HTML- oder CSS-Grid-Webtabelle mit 1 Klick als Excel (.xlsx), UTF-8 CSV, Google Sheets, Markdown oder JSON. 100% lokal, kein Abo." />
+  <link rel="canonical" href="https://dfazevedo.github.io/tablesnap-site/de.html" />
+  <link rel="alternate" hreflang="en" href="https://dfazevedo.github.io/tablesnap-site/" />
+  <link rel="alternate" hreflang="pt-BR" href="https://dfazevedo.github.io/tablesnap-site/pt.html" />
+  <link rel="alternate" hreflang="es" href="https://dfazevedo.github.io/tablesnap-site/es.html" />
+  <link rel="alternate" hreflang="de" href="https://dfazevedo.github.io/tablesnap-site/de.html" />
+  <link rel="alternate" hreflang="fr" href="https://dfazevedo.github.io/tablesnap-site/fr.html" />
+  <link rel="alternate" hreflang="it" href="https://dfazevedo.github.io/tablesnap-site/it.html" />
+  <link rel="alternate" hreflang="ja" href="https://dfazevedo.github.io/tablesnap-site/ja.html" />
+  <link rel="alternate" hreflang="ko" href="https://dfazevedo.github.io/tablesnap-site/ko.html" />
+  <link rel="alternate" hreflang="zh-CN" href="https://dfazevedo.github.io/tablesnap-site/zh.html" />
+  <link rel="alternate" hreflang="x-default" href="https://dfazevedo.github.io/tablesnap-site/" />
+  <meta property="og:title" content="TableSnap — Webtabellen in Excel (.xlsx), CSV &amp; Markdown exportieren" />
+  <meta property="og:description" content="Exportiere jede HTML- oder CSS-Grid-Webtabelle mit 1 Klick als Excel (.xlsx), UTF-8 CSV, Google Sheets, Markdown oder JSON. 100% lokal, kein Abo." />
+  <meta property="og:image" content="https://dfazevedo.github.io/tablesnap-site/og-banner.png" />
+  <meta property="og:url" content="https://dfazevedo.github.io/tablesnap-site/de.html" />
+  <link rel="icon" type="image/png" href="icon.png" />
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Wie exportiere ich HTML-Tabellen mit rowspan und colspan fehlerfrei nach Excel (.xlsx)?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "TableSnap expandiert verbundene Zellen (rowspan und colspan) automatisch im Speicher, sodass jede Spalte in Excel, Google Sheets, CSV, Markdown und JSON exakt ausgerichtet bleibt."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Wie exportiere ich moderne div-, React- oder CSS-Grid-Tabellen nach Excel?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Pro Lifetime erkennt ARIA- und CSS-Grid/div-Tabellen automatisch und bietet zusätzlich einen Visual Picker zum Anklicken beliebiger Listen."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Warum gehen Umlaute (München, Straße) in Excel-CSV-Dateien kaputt?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Excel benötigt bei UTF-8-CSV eine Byte Order Mark (BOM). TableSnap erzeugt UTF-8-BOM-CSV und native OpenXML-.xlsx-Dateien komplett lokal."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Kann ich mehrseitige Webtabellen in eine einzige Excel-Datei zusammenführen?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Ja. Klicke pro Seite auf + Multi-page Append und exportiere alle Seiten vereint als eine .xlsx- oder CSV-Datei."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Lädt TableSnap Daten auf Server hoch oder erfordert es ein Abo?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Nein. TableSnap läuft 100% lokal in Chrome mit minimaler activeTab-Berechtigung ohne Login. 1-Klick-Kopie (bis 80 Zeilen) ist dauerhaft kostenlos; Pro Lifetime kostet einmalig $9.99."
+      }
+    }
+  ]
+}
+  </script>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg: #020617; --card: #0f172a; --border: rgba(148, 163, 184, 0.18);
+      --text: #f8fafc; --muted: #94a3b8; --accent: #10b981; --accent-light: #34d399;
+    }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: radial-gradient(circle at 20% 0%, #064e3b 0%, var(--bg) 52%);
+      color: var(--text); line-height: 1.6; min-height: 100vh;
+    }
+    .pill { background: rgba(16, 185, 129, 0.15); border: 1px solid rgba(16, 185, 129, 0.35); color: #6ee7b7; }
+    h1 span { color: #34d399; }
+    .btn-primary { background: var(--accent); color: #022c22; }
+    .btn-primary:hover { background: #34d399; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; margin-bottom: 52px; }
+    .price-card.pro { border-color: rgba(16, 185, 129, 0.6); box-shadow: 0 0 0 1px rgba(16, 185, 129, 0.25); }
+    .price { color: #34d399; }
+    .wrap { max-width: 960px; margin: 0 auto; padding: 28px 20px 72px; }
+    header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 56px; gap: 12px; flex-wrap: wrap; }
+    .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: #fff; font-weight: 800; font-size: 18px; }
+    .brand img { width: 32px; height: 32px; border-radius: 8px; }
+    nav { display: flex; gap: 18px; align-items: center; font-size: 14px; flex-wrap: wrap; }
+    nav a { color: var(--muted); text-decoration: none; font-weight: 600; }
+    nav a:hover { color: #fff; }
+    .hero { text-align: center; max-width: 760px; margin: 0 auto 48px; }
+    .pill { display: inline-block; padding: 5px 14px; border-radius: 999px; font-size: 12px; font-weight: 800; letter-spacing: 0.05em; text-transform: uppercase; margin-bottom: 18px; }
+    h1 { font-size: clamp(30px, 5vw, 48px); font-weight: 850; line-height: 1.12; letter-spacing: -0.03em; margin-bottom: 16px; }
+    .lead { font-size: 18px; color: #cbd5e1; margin-bottom: 28px; }
+    .cta-row { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; padding: 13px 22px; border-radius: 10px; font-weight: 700; font-size: 15px; text-decoration: none; transition: transform 0.12s ease, background 0.15s ease; }
+    .btn:hover { transform: translateY(-1px); }
+    .btn-secondary { background: rgba(255, 255, 255, 0.07); color: #fff; border: 1px solid var(--border); }
+    .btn-secondary:hover { background: rgba(255, 255, 255, 0.12); }
+    .banner { width: 100%; border-radius: 16px; border: 1px solid var(--border); box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45); margin-bottom: 52px; display: block; }
+    .card { background: rgba(15, 23, 42, 0.78); border: 1px solid var(--border); border-radius: 14px; padding: 22px; }
+    .card h3 { font-size: 16px; margin-bottom: 8px; color: #fff; }
+    .card p { font-size: 14px; color: var(--muted); }
+    .pricing { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; margin-bottom: 56px; }
+    .price-card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 28px; }
+    .price { font-size: 36px; font-weight: 850; margin: 8px 0 14px; }
+    .price small { font-size: 14px; color: var(--muted); font-weight: 500; }
+    ul { list-style: none; display: flex; flex-direction: column; gap: 8px; margin-bottom: 20px; font-size: 14px; color: #cbd5e1; }
+    .faq { margin-bottom: 56px; }
+    .faq h2 { font-size: 26px; font-weight: 800; letter-spacing: -0.02em; margin-bottom: 18px; text-align: center; }
+    .faq-list { display: flex; flex-direction: column; gap: 12px; }
+    .faq-item { background: rgba(15, 23, 42, 0.78); border: 1px solid var(--border); border-radius: 14px; padding: 18px 22px; }
+    .faq-item h3 { font-size: 15px; color: #fff; margin-bottom: 6px; }
+    .faq-item p { font-size: 14px; color: var(--muted); }
+    .badge-row { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+    footer { border-top: 1px solid var(--border); padding-top: 24px; display: flex; flex-direction: column; gap: 14px; font-size: 13px; color: var(--muted); }
+    .footer-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; }
+    .lang-bar { font-size: 12px; color: var(--muted); line-height: 1.8; }
+    .lang-bar a.active-lang { color: #fff; font-weight: 700; text-decoration: underline; }
+    footer a { color: #94a3b8; text-decoration: none; }
+    footer a:hover { color: #fff; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <a class="brand" href="de.html">
+        <img src="icon.png" alt="TableSnap icon" />
+        <span>TableSnap</span>
+      </a>
+      <nav>
+        <a href="#pricing">Preise</a>
+        <a href="#faq">FAQ</a>
+        <a href="privacy.html">Datenschutz</a>
+        <a href="mailto:tablesnap.help@outlook.com">Support</a>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <span class="pill">100% Lokal · Kein Login · Kein Abo</span>
+      <h1>Jede Webtabelle mit 1 Klick nach <span>Excel, CSV &amp; Sheets</span> exportieren.</h1>
+      <p class="lead">Schluss mit verrutschten Spalten, rowspan/colspan-Fehlern und kaputten Umlauten in Excel. Funktioniert mit HTML-Tabellen, CSS Grids und mehrseitigen Tabellen direkt in Chrome.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="https://chromewebstore.google.com/detail/bbooihmahclpkenooembijnilhjdmmcp" target="_blank" rel="noopener">Zu Chrome hinzufügen — Kostenlos</a>
+        <a class="btn btn-secondary" href="https://dfazevedo.gumroad.com/l/nlwhho" target="_blank" rel="noopener">Pro Lifetime holen ($9.99)</a>
+      </div>
+    </section>
+
+    <img class="banner" src="og-banner.png" alt="TableSnap Chrome Extension Preview" />
+
+    <section class="grid">
+      <div class="card">
+        <h3>Natives Excel (.xlsx) &amp; UTF-8 CSV</h3>
+        <p>Erzeugt native .xlsx-Dateien sowie UTF-8-BOM-CSV, damit Umlaute (München, ä/ö/ü/ß) in Excel sofort fehlerfrei öffnen.</p>
+      </div>
+      <div class="card">
+        <h3>HTML &amp; Moderne CSS-Grid-Tabellen</h3>
+        <p>Löst rowspan/colspan sauber auf und erkennt React-, ARIA- und div-Grids automatisch — oder per Visual Picker.</p>
+      </div>
+      <div class="card">
+        <h3>Mehrseitige Tabellen zusammenführen</h3>
+        <p>Klicke beim Blättern auf &quot;+ Multi-page&quot; und kombiniere alle Seiten in eine einzige Excel- oder CSV-Datei.</p>
+      </div>
+    </section>
+
+    <section id="pricing" class="pricing">
+      <div class="price-card">
+        <h3>Dauerhaft Kostenlos</h3>
+        <div class="price">$0 <small>kein Konto nötig</small></div>
+        <ul>
+          <li>✓ Unbegrenzte HTML-Tabellenerkennung &amp; Live-Vorschau</li>
+          <li>✓ 1-Klick-Kopie für Google Sheets / Excel (bis 80 Zeilen)</li>
+          <li>✓ Live-Hervorhebung direkt auf der Webseite</li>
+          <li>✓ In 9 Sprachen verfügbar</li>
+        </ul>
+        <a class="btn btn-secondary" style="width:100%;" href="https://chromewebstore.google.com/detail/bbooihmahclpkenooembijnilhjdmmcp" target="_blank" rel="noopener">Kostenlos im Chrome Web Store laden</a>
+      </div>
+
+      <div class="price-card pro">
+        <h3>Pro Lifetime</h3>
+        <div class="price">$9.99 <small>Einmalzahlung</small></div>
+        <ul>
+          <li>✓ Unbegrenzte Zeilen (kein 80-Zeilen-Limit)</li>
+          <li>✓ Natives Excel (.xlsx), CSV, JSON &amp; Markdown</li>
+          <li>✓ Smarte div/CSS-Grid-Erkennung &amp; Visual Picker</li>
+          <li>✓ Mehrseitige Tabellen anhängen &amp; zusammenführen</li>
+          <li>✓ Einmal zahlen, dauerhaft nutzen — kein Abo</li>
+        </ul>
+        <a class="btn btn-primary" style="width:100%;" href="https://dfazevedo.gumroad.com/l/nlwhho" target="_blank" rel="noopener">Pro Lifetime auf Gumroad kaufen</a>
+      </div>
+    </section>
+
+    <section id="faq" class="faq">
+      <h2>Häufig gestellte Fragen</h2>
+      <div class="faq-list">
+        <article class="faq-item">
+          <h3>Wie exportiere ich HTML-Tabellen mit rowspan und colspan fehlerfrei nach Excel (.xlsx)?</h3>
+          <p>TableSnap expandiert verbundene Zellen (rowspan und colspan) automatisch im Speicher, sodass jede Spalte in Excel, Google Sheets, CSV, Markdown und JSON exakt ausgerichtet bleibt.</p>
+        </article>
+        <article class="faq-item">
+          <h3>Wie exportiere ich moderne div-, React- oder CSS-Grid-Tabellen nach Excel?</h3>
+          <p>Pro Lifetime erkennt ARIA- und CSS-Grid/div-Tabellen automatisch und bietet zusätzlich einen Visual Picker zum Anklicken beliebiger Listen.</p>
+        </article>
+        <article class="faq-item">
+          <h3>Warum gehen Umlaute (München, Straße) in Excel-CSV-Dateien kaputt?</h3>
+          <p>Excel benötigt bei UTF-8-CSV eine Byte Order Mark (BOM). TableSnap erzeugt UTF-8-BOM-CSV und native OpenXML-.xlsx-Dateien komplett lokal.</p>
+        </article>
+        <article class="faq-item">
+          <h3>Kann ich mehrseitige Webtabellen in eine einzige Excel-Datei zusammenführen?</h3>
+          <p>Ja. Klicke pro Seite auf + Multi-page Append und exportiere alle Seiten vereint als eine .xlsx- oder CSV-Datei.</p>
+        </article>
+        <article class="faq-item">
+          <h3>Lädt TableSnap Daten auf Server hoch oder erfordert es ein Abo?</h3>
+          <p>Nein. TableSnap läuft 100% lokal in Chrome mit minimaler activeTab-Berechtigung ohne Login. 1-Klick-Kopie (bis 80 Zeilen) ist dauerhaft kostenlos; Pro Lifetime kostet einmalig $9.99.</p>
+        </article>
+      </div>
+    </section>
+
+    <footer>
+      <div class="footer-top">
+        <div class="badge-row">
+          <span>© 2026 TableSnap. Läuft 100% lokal in deinem Browser.</span>
+        </div>
+        <div style="display:flex; gap:16px; flex-wrap:wrap; align-items:center;">
+          <a href="https://dfazevedo.github.io/blursnap-site/de.html" target="_blank" rel="noopener">Entdecke auch BlurSnap</a>
+          <a href="privacy.html">Datenschutz</a>
+          <a href="mailto:tablesnap.help@outlook.com">tablesnap.help@outlook.com</a>
+        </div>
+      </div>
+      <div class="lang-bar"><a href="index.html" hreflang="en">English</a> · <a href="pt.html" hreflang="pt-BR">Português</a> · <a href="es.html" hreflang="es">Español</a> · <a href="de.html" class="active-lang" hreflang="de">Deutsch</a> · <a href="fr.html" hreflang="fr">Français</a> · <a href="it.html" hreflang="it">Italiano</a> · <a href="ja.html" hreflang="ja">日本語</a> · <a href="ko.html" hreflang="ko">한국어</a> · <a href="zh.html" hreflang="zh-CN">简体中文</a></div>
+    </footer>
+  </div>
+</body>
+</html>

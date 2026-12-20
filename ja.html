@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TableSnap — Webテーブルを1クリックでExcel (.xlsx)・CSV・Sheetsへ出力</title>
+  <meta name="description" content="HTMLテーブルやCSS Grid表を1クリックでExcel (.xlsx)・UTF-8 BOM CSV・Googleスプレッドシート・Markdown・JSONに変換。100%ローカル・買い切り。" />
+  <link rel="canonical" href="https://dfazevedo.github.io/tablesnap-site/ja.html" />
+  <link rel="alternate" hreflang="en" href="https://dfazevedo.github.io/tablesnap-site/" />
+  <link rel="alternate" hreflang="pt-BR" href="https://dfazevedo.github.io/tablesnap-site/pt.html" />
+  <link rel="alternate" hreflang="es" href="https://dfazevedo.github.io/tablesnap-site/es.html" />
+  <link rel="alternate" hreflang="de" href="https://dfazevedo.github.io/tablesnap-site/de.html" />
+  <link rel="alternate" hreflang="fr" href="https://dfazevedo.github.io/tablesnap-site/fr.html" />
+  <link rel="alternate" hreflang="it" href="https://dfazevedo.github.io/tablesnap-site/it.html" />
+  <link rel="alternate" hreflang="ja" href="https://dfazevedo.github.io/tablesnap-site/ja.html" />
+  <link rel="alternate" hreflang="ko" href="https://dfazevedo.github.io/tablesnap-site/ko.html" />
+  <link rel="alternate" hreflang="zh-CN" href="https://dfazevedo.github.io/tablesnap-site/zh.html" />
+  <link rel="alternate" hreflang="x-default" href="https://dfazevedo.github.io/tablesnap-site/" />
+  <meta property="og:title" content="TableSnap — Webテーブルを1クリックでExcel (.xlsx)・CSV・Sheetsへ出力" />
+  <meta property="og:description" content="HTMLテーブルやCSS Grid表を1クリックでExcel (.xlsx)・UTF-8 BOM CSV・Googleスプレッドシート・Markdown・JSONに変換。100%ローカル・買い切り。" />
+  <meta property="og:image" content="https://dfazevedo.github.io/tablesnap-site/og-banner.png" />
+  <meta property="og:url" content="https://dfazevedo.github.io/tablesnap-site/ja.html" />
+  <link rel="icon" type="image/png" href="icon.png" />
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "rowspanやcolspanがあるHTMLテーブルを列ズレせずにExcel (.xlsx) に出力できますか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "はい。TableSnapはコピー・出力前に結合セルを自動展開するため、Excel・Googleスプレッドシート・CSV・Markdown・JSONのすべてで列が正しく揃います。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "divやReact、CSS Gridで作られたモダンな表もExcelに変換できますか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Pro買い切り版ではARIAロールやCSS Grid/div構造の表を自動検出し、ビジュアルピッカーで任意のリスト構造も取得できます。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "ExcelでCSVを開いたときの日本語文字化けは防げますか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "はい。TableSnapはUTF-8 BOM付きCSVと純JS生成のOpenXML .xlsxファイルをローカル出力するため、日本語やアクセント記号も文字化けせず開けます。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "複数ページに分かれたWebテーブルを1つのExcelファイルにまとめられますか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "はい。各ページで「+ Multi-page Append」をクリックするだけで重複ヘッダーを除いて統合出力できます。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "データは外部サーバーに送信されますか？月額課金はありますか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "いいえ。最小権限activeTabのみでChrome内で100%ローカル処理します。80行までの1クリックコピーは永久無料、Pro買い切り版は$9.99の1回払いです。"
+      }
+    }
+  ]
+}
+  </script>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg: #020617; --card: #0f172a; --border: rgba(148, 163, 184, 0.18);
+      --text: #f8fafc; --muted: #94a3b8; --accent: #10b981; --accent-light: #34d399;
+    }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: radial-gradient(circle at 20% 0%, #064e3b 0%, var(--bg) 52%);
+      color: var(--text); line-height: 1.6; min-height: 100vh;
+    }
+    .pill { background: rgba(16, 185, 129, 0.15); border: 1px solid rgba(16, 185, 129, 0.35); color: #6ee7b7; }
+    h1 span { color: #34d399; }
+    .btn-primary { background: var(--accent); color: #022c22; }
+    .btn-primary:hover { background: #34d399; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; margin-bottom: 52px; }
+    .price-card.pro { border-color: rgba(16, 185, 129, 0.6); box-shadow: 0 0 0 1px rgba(16, 185, 129, 0.25); }
+    .price { color: #34d399; }
+    .wrap { max-width: 960px; margin: 0 auto; padding: 28px 20px 72px; }
+    header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 56px; gap: 12px; flex-wrap: wrap; }
+    .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: #fff; font-weight: 800; font-size: 18px; }
+    .brand img { width: 32px; height: 32px; border-radius: 8px; }
+    nav { display: flex; gap: 18px; align-items: center; font-size: 14px; flex-wrap: wrap; }
+    nav a { color: var(--muted); text-decoration: none; font-weight: 600; }
+    nav a:hover { color: #fff; }
+    .hero { text-align: center; max-width: 760px; margin: 0 auto 48px; }
+    .pill { display: inline-block; padding: 5px 14px; border-radius: 999px; font-size: 12px; font-weight: 800; letter-spacing: 0.05em; text-transform: uppercase; margin-bottom: 18px; }
+    h1 { font-size: clamp(30px, 5vw, 48px); font-weight: 850; line-height: 1.12; letter-spacing: -0.03em; margin-bottom: 16px; }
+    .lead { font-size: 18px; color: #cbd5e1; margin-bottom: 28px; }
+    .cta-row { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; padding: 13px 22px; border-radius: 10px; font-weight: 700; font-size: 15px; text-decoration: none; transition: transform 0.12s ease, background 0.15s ease; }
+    .btn:hover { transform: translateY(-1px); }
+    .btn-secondary { background: rgba(255, 255, 255, 0.07); color: #fff; border: 1px solid var(--border); }
+    .btn-secondary:hover { background: rgba(255, 255, 255, 0.12); }
+    .banner { width: 100%; border-radius: 16px; border: 1px solid var(--border); box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45); margin-bottom: 52px; display: block; }
+    .card { background: rgba(15, 23, 42, 0.78); border: 1px solid var(--border); border-radius: 14px; padding: 22px; }
+    .card h3 { font-size: 16px; margin-bottom: 8px; color: #fff; }
+    .card p { font-size: 14px; color: var(--muted); }
+    .pricing { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; margin-bottom: 56px; }
+    .price-card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 28px; }
+    .price { font-size: 36px; font-weight: 850; margin: 8px 0 14px; }
+    .price small { font-size: 14px; color: var(--muted); font-weight: 500; }
+    ul { list-style: none; display: flex; flex-direction: column; gap: 8px; margin-bottom: 20px; font-size: 14px; color: #cbd5e1; }
+    .faq { margin-bottom: 56px; }
+    .faq h2 { font-size: 26px; font-weight: 800; letter-spacing: -0.02em; margin-bottom: 18px; text-align: center; }
+    .faq-list { display: flex; flex-direction: column; gap: 12px; }
+    .faq-item { background: rgba(15, 23, 42, 0.78); border: 1px solid var(--border); border-radius: 14px; padding: 18px 22px; }
+    .faq-item h3 { font-size: 15px; color: #fff; margin-bottom: 6px; }
+    .faq-item p { font-size: 14px; color: var(--muted); }
+    .badge-row { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+    footer { border-top: 1px solid var(--border); padding-top: 24px; display: flex; flex-direction: column; gap: 14px; font-size: 13px; color: var(--muted); }
+    .footer-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; }
+    .lang-bar { font-size: 12px; color: var(--muted); line-height: 1.8; }
+    .lang-bar a.active-lang { color: #fff; font-weight: 700; text-decoration: underline; }
+    footer a { color: #94a3b8; text-decoration: none; }
+    footer a:hover { color: #fff; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <a class="brand" href="ja.html">
+        <img src="icon.png" alt="TableSnap icon" />
+        <span>TableSnap</span>
+      </a>
+      <nav>
+        <a href="#pricing">料金</a>
+        <a href="#faq">よくある質問</a>
+        <a href="privacy.html">プライバシー</a>
+        <a href="mailto:tablesnap.help@outlook.com">サポート</a>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <span class="pill">100%ローカル · 登録不要 · サブスク不要</span>
+      <h1>あらゆるWebの表を1クリックで <span>Excel・CSV・Sheets</span> に出力。</h1>
+      <p class="lead">結合セルの列ズレやExcelでの文字化けを解消。HTMLテーブル、React/CSS Grid表、複数ページの表もChrome内でそのまま変換できます。</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="https://chromewebstore.google.com/detail/bbooihmahclpkenooembijnilhjdmmcp" target="_blank" rel="noopener">Chromeに追加（無料）</a>
+        <a class="btn btn-secondary" href="https://dfazevedo.gumroad.com/l/nlwhho" target="_blank" rel="noopener">Pro買い切りを入手 ($9.99)</a>
+      </div>
+    </section>
+
+    <img class="banner" src="og-banner.png" alt="TableSnap Chrome Extension Preview" />
+
+    <section class="grid">
+      <div class="card">
+        <h3>ネイティブExcel (.xlsx) &amp; UTF-8 BOM CSV</h3>
+        <p>日本語の文字化けを防ぐUTF-8 BOM付きCSVと、ネイティブ.xlsxファイルをブラウザ内で直接生成。</p>
+      </div>
+      <div class="card">
+        <h3>HTML表 &amp; モダンCSS Grid対応</h3>
+        <p>rowspan/colspanを自動展開し、React・ARIA・divベースの表も自動検出。ビジュアルピッカーで手動選択も可能。</p>
+      </div>
+      <div class="card">
+        <h3>複数ページの一括結合</h3>
+        <p>ページネーションを移動しながら「+ Multi-page」で追記し、1つのExcelまたはCSVファイルに統合。</p>
+      </div>
+    </section>
+
+    <section id="pricing" class="pricing">
+      <div class="price-card">
+        <h3>ずっと無料</h3>
+        <div class="price">$0 <small>アカウント不要</small></div>
+        <ul>
+          <li>✓ HTMLテーブルの無制限検出＆ライブプレビュー</li>
+          <li>✓ Googleスプレッドシート／Excelへ1クリックコピー（最大80行）</li>
+          <li>✓ ページ上のテーブルをホバー強調表示</li>
+          <li>✓ 9言語対応</li>
+        </ul>
+        <a class="btn btn-secondary" style="width:100%;" href="https://chromewebstore.google.com/detail/bbooihmahclpkenooembijnilhjdmmcp" target="_blank" rel="noopener">Chromeウェブストアで無料追加</a>
+      </div>
+
+      <div class="price-card pro">
+        <h3>Pro 買い切り版</h3>
+        <div class="price">$9.99 <small>1回払い・永久利用</small></div>
+        <ul>
+          <li>✓ 行数無制限（80行制限を解除）</li>
+          <li>✓ ネイティブExcel (.xlsx)・CSV・JSON・Markdown出力</li>
+          <li>✓ div/CSS Grid自動検出＆ビジュアルピッカー</li>
+          <li>✓ 複数ページテーブルの追記・結合</li>
+          <li>✓ 買い切りでずっと利用可能・サブスクなし</li>
+        </ul>
+        <a class="btn btn-primary" style="width:100%;" href="https://dfazevedo.gumroad.com/l/nlwhho" target="_blank" rel="noopener">Gumroadで買い切り版を購入</a>
+      </div>
+    </section>
+
+    <section id="faq" class="faq">
+      <h2>よくある質問</h2>
+      <div class="faq-list">
+        <article class="faq-item">
+          <h3>rowspanやcolspanがあるHTMLテーブルを列ズレせずにExcel (.xlsx) に出力できますか？</h3>
+          <p>はい。TableSnapはコピー・出力前に結合セルを自動展開するため、Excel・Googleスプレッドシート・CSV・Markdown・JSONのすべてで列が正しく揃います。</p>
+        </article>
+        <article class="faq-item">
+          <h3>divやReact、CSS Gridで作られたモダンな表もExcelに変換できますか？</h3>
+          <p>Pro買い切り版ではARIAロールやCSS Grid/div構造の表を自動検出し、ビジュアルピッカーで任意のリスト構造も取得できます。</p>
+        </article>
+        <article class="faq-item">
+          <h3>ExcelでCSVを開いたときの日本語文字化けは防げますか？</h3>
+          <p>はい。TableSnapはUTF-8 BOM付きCSVと純JS生成のOpenXML .xlsxファイルをローカル出力するため、日本語やアクセント記号も文字化けせず開けます。</p>
+        </article>
+        <article class="faq-item">
+          <h3>複数ページに分かれたWebテーブルを1つのExcelファイルにまとめられますか？</h3>
+          <p>はい。各ページで「+ Multi-page Append」をクリックするだけで重複ヘッダーを除いて統合出力できます。</p>
+        </article>
+        <article class="faq-item">
+          <h3>データは外部サーバーに送信されますか？月額課金はありますか？</h3>
+          <p>いいえ。最小権限activeTabのみでChrome内で100%ローカル処理します。80行までの1クリックコピーは永久無料、Pro買い切り版は$9.99の1回払いです。</p>
+        </article>
+      </div>
+    </section>
+
+    <footer>
+      <div class="footer-top">
+        <div class="badge-row">
+          <span>© 2026 TableSnap. ブラウザ内で100%ローカル動作します。</span>
+        </div>
+        <div style="display:flex; gap:16px; flex-wrap:wrap; align-items:center;">
+          <a href="https://dfazevedo.github.io/blursnap-site/ja.html" target="_blank" rel="noopener">BlurSnap も見る</a>
+          <a href="privacy.html">プライバシー</a>
+          <a href="mailto:tablesnap.help@outlook.com">tablesnap.help@outlook.com</a>
+        </div>
+      </div>
+      <div class="lang-bar"><a href="index.html" hreflang="en">English</a> · <a href="pt.html" hreflang="pt-BR">Português</a> · <a href="es.html" hreflang="es">Español</a> · <a href="de.html" hreflang="de">Deutsch</a> · <a href="fr.html" hreflang="fr">Français</a> · <a href="it.html" hreflang="it">Italiano</a> · <a href="ja.html" class="active-lang" hreflang="ja">日本語</a> · <a href="ko.html" hreflang="ko">한국어</a> · <a href="zh.html" hreflang="zh-CN">简体中文</a></div>
+    </footer>
+  </div>
+</body>
+</html>
